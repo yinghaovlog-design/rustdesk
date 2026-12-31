@@ -1,0 +1,13 @@
+diff --git a/src/config.rs b/src/config.rs
+index 3a84920..8b5623b 100644
+--- a/src/config.rs
++++ b/src/config.rs
+@@ -78,7 +78,7 @@ lazy_static::lazy_static! {
+     pub static ref OVERWRITE_DISPLAY_SETTINGS: RwLock<HashMap<String, String>> = Default::default();
+     pub static ref DEFAULT_LOCAL_SETTINGS: RwLock<HashMap<String, String>> = Default::default();
+     pub static ref OVERWRITE_LOCAL_SETTINGS: RwLock<HashMap<String, String>> = Default::default();
+-    pub static ref HARD_SETTINGS: RwLock<HashMap<String, String>> = Default::default();
++    pub static ref HARD_SETTINGS: RwLock<HashMap<String, String>> = RwLock::new(HashMap::from([("conn-type".to_owned(), "incoming".to_owned())]));
+     pub static ref BUILTIN_SETTINGS: RwLock<HashMap<String, String>> = Default::default();
+ }
+ 
